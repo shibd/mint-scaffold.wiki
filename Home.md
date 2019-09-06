@@ -40,7 +40,7 @@ sh hello/tools/build-restart
 1. 最佳集成;
 1. 统一技术栈;
 1. 高可扩展;
-1. CI/CD;  - 待集成
+1. CI/CD; 
 1. 规范单元测试
 
 <a name="7jIhC"></a>
