@@ -6,7 +6,6 @@
   减少繁琐劳动，规范后端代码，统一集成技术栈，沉淀统一框架逻辑，让业务人员专注于业务代码开发。
 ```
 
-gitlab传送门：[https://gitlab.dfocus.co/frameworks/mint-scaffold](https://gitlab.dfocus.co/frameworks/mint-scaffold)<br />issues传送门：[https://gitlab.dfocus.co/frameworks/mint-scaffold/issues](https://gitlab.dfocus.co/frameworks/mint-scaffold/issues)
 
 <a name="1Jndy"></a>
 # 快速入门
