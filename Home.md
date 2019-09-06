@@ -1,4 +1,4 @@
-# Mint-Scaffold框架介绍
+# Mint-Scaffold介绍
 
 ```java
   Mint-Scaffold(薄荷脚手架)，程序员能在写项目时像吃🌿一样透心凉，心情愉快，bug少少生活美满，
@@ -12,12 +12,12 @@ gitlab传送门：[https://gitlab.dfocus.co/frameworks/mint-scaffold](https://gi
 # 快速入门
 
 1. 配置Maven仓库为公司私服，参见文章：[https://dfocus.yuque.com/research-development/dr0yl5/gqphaf](https://dfocus.yuque.com/research-development/dr0yl5/gqphaf)
-1. 使用下述命令快速生成一个开发脚手架，-DgroupId和-DartifactId自己根据项目自定义。
+1. 使用下述命令快速生成一个开发脚手架，-DgroupId和-DartifactId自己根据项目自定义。（-DartifactId为工程名，建议格式小写 xxx-xxx，不建议大小写驼峰）
 ```shell
 mvn -e archetype:generate \
  -DarchetypeGroupId=com.dfocus.archetypes \
  -DarchetypeArtifactId=mint-scaffold \
- -DarchetypeVersion=3.1-SNAPSHOT \
+ -DarchetypeVersion=3.2-SNAPSHOT \
  -Dversion=1.0-SNAPSHOT \
  -DgroupId=com.dfocus.hello \
  -DartifactId=hello \
@@ -26,12 +26,13 @@ mvn -e archetype:generate \
 
 3. 启动工程：
 ```shell
-sh hello/tools/build-startup
+sh hello/tools/build-restart
 ```
 
 4. 访问swagger测试: [http://127.0.0.1:8080/hello/swagger-ui.html](http://127.0.0.1:8080/hello/swagger-ui.html)
 4. 访问h2-console查看数据: [http://127.0.0.1:8080/hello/h2-console/](http://127.0.0.1:8080/hello/h2-console/)
 
+- logback默认日志在 ./log/default-app.log，请自定义修改，在application/resource/xml修改logback.xml的LOG_APP_NAME和LOG_PATH_ROOT值
 <a name="Inpzj"></a>
 # 设计思路
 
@@ -47,16 +48,19 @@ sh hello/tools/build-startup
 # 技术栈
 | 名称 | 版本 |
 | --- | --- |
-| SpringBoot | 2.0.1.RELEASE |
-| SpringCloud | Finchley.RELEASE |
+| SpringBoot | 2.1.6.RELEASE |
+| SpringCloud | Greenwich.SR2 |
 | mybatis-starter | 1.3.1 |
 | swagger | 2.6.1 |
 | guava | 17.0 |
 | fastjson | 1.2.4 |
 | h2 | 1.4.197 |
 | flyway | 5.0.7 |
-| spring-kafka | 2.1.5.RELEASE |
-| spring-cloud-openfeign | 2.0.0.RELEASE |
+| spring-kafka | 2.2.7.RELEASE |
+| spring-cloud-openfeign | 2.1.2.RELEASE |
+| spring-cloud-starter-netflix-ribbon | 2.1.2.RELEASE |
+| spring-cloud-sleuth | 2.1.2.RELEASE |
+| spring-cloud-starter-netflix-eureka-client | 2.1.2.RELEASE |
 | ... |  |
 
 <a name="z12UO"></a>
@@ -93,13 +97,13 @@ sh hello/tools/build-startup
 │   │    │   └── AppConfiguration.java           
 │   │    ├── controller                          # Demo Controller
 │   │    │   ├── HelloController.java            
-│   │    │   └── UserController.java
+│   │    │   └── MintController.java
 │   │    ├── support
 │   │    │   └── HandleExceptionFriendly.java    # Controller统一异常处理
 │   │    ├── transfer
-│   │    │   └── UserVoTransfer.java             # Vo转换类
-│   │    └── vo.user
-│   │        └── UserVo.java                     # Vo定义
+│   │    │   └── MintVoTransfer.java             # Vo转换类
+│   │    └── vo.mint
+│   │        └── MintVo.java                     # Vo定义
 │   └── resources
 │       ├── config
 │       │   ├── application.yaml                 # 基本配置，定义引用哪些技术
@@ -116,7 +120,9 @@ sh hello/tools/build-startup
     ├── java.com.dfocus.baolu
     │       ├── MintbaoluApplicationTests.java   # springboot单元测试统一父类
     │       └── service
-    │          └── UserServiceTest.java          # demo单元测试
+    │          └── MintServiceTest.java          # demo单元测试
+    │          └── XXXKafkaTest.java.java        # kafka-demo单元测试   
+    │          └── XXXComposeServiceMockTest1.java      # spring下mock测试demo   
     └── resources
         ├── config
         │   └── application.yaml                 # 单元测试启动配置
@@ -127,8 +133,8 @@ sh hello/tools/build-startup
 <a name="5j0Zu"></a>
 ## service -服务逻辑模块
 
-- 业务逻辑服务层，分为业务和原子业务，定义在不同的包中，规范原子业务之间、组合业务之间不可以互相调用，组合业务可以调用原子业务。
-- job实现业务
+- 业务逻辑服务层，分为组合业务(compose)和原子业务(atom)，定义在不同的包中，规范原子业务之间、组合业务之间不可以互相调用，组合业务可以调用原子业务
+- 定时任务(job)实现逻辑
 - 非常复杂或者可以沉淀的业务建议沉淀到manager层中
 - 也可以直接入common层交互，访问数据库
 
@@ -139,9 +145,9 @@ main
 ├── java.com.dfocus.baolu
 │  └── service
 │      ├── atom                                   # 原子服务，不可以再组合服务
-│      │   ├── UserService.java
+│      │   ├── IMintService.java
 │      │   └── impl
-│      │       └── UserServiceImpl.java
+│      │       └── MintServiceImpl.java
 │      ├── compose                                # 组合服务，组合原子服务，或者manger服务
 │      │   ├── XXXComposeService.java
 │      │   └── impl
@@ -153,15 +159,18 @@ main
 │      │       ├── BizException.java
 │      │       └── SystemRuntimeException.java
 │      ├── dto                                    # dto定义      
-│      │   ├── user   
-│      │   │   ├── SearchUser.java
-│      │   │   └── UserDto.java
+│      │   ├── mint   
+│      │   │   ├── SearchMint.java
+│      │   │   └── MintDto.java
 │      │   └── xxx
 │      │       └── XXXDto.java
 │      ├── job                                    # job业务
 │      │   └── XXXJob.java
+│      ├── kafka                                  # kafka发送接收demo
+│      │   └── XXXSender.java
+│      │   └── XXXReceiver.java
 │      └── transfer                               # dto转换
-│          └── UserDtoTransfer.java
+│          └── MintDtoTransfer.java
 ```
 <a name="UmiKZ"></a>
 ## 
@@ -178,7 +187,7 @@ main
 │       └── dfocus
 │           └── baolu
 │               └── manager
-│                   └── UserManger.java  # 核心处理服务类
+│                   └── MintManger.java  # 核心处理服务类
 └── resources
 ```
 <a name="Bhlnl"></a>
@@ -193,17 +202,17 @@ main
 ├── java.com.dfocus.baolu
 │   └── common
 │       ├── dao
-│       │   └── UserMapper.java
+│       │   └── MintMapper.java
 │       └── model
 │           └── po
 │               └── auto
-│                   ├── User.java
-│                   └── UserExample.java
+│                   ├── Mint.java
+│                   └── MintExample.java
 └── resources
     ├── generatorConfig.xml                  # mybatis逆向生成配置
     └── mapper
         └── auto
-            └── UserMapper.xml
+            └── MintMapper.xml
 ```
 <a name="WmqCg"></a>
 ## 
@@ -216,7 +225,7 @@ main
 .
 ├── java.com.dfocus.baolu
 │   └── integration
-│      └── UserFeign.java     # 调用外部服务feign的定义
+│      └── MintFeign.java     # 调用外部服务feign的定义
 └── resources
 ```
 <a name="nC6LV"></a>
@@ -230,9 +239,9 @@ main
 ├── java.com.dfocus.baolu
 │   └── facade
 │     ├── api
-│     │   └── UserFacade.java   # 对外接口定义
+│     │   └── MintFacade.java   # 对外接口定义
 │     └── model
-│         └── UserFaReq.java    # 对外服务暴露入参
+│         └── MintFaReq.java    # 对外服务暴露入参
 └── resources
 
 ```
@@ -245,9 +254,9 @@ main
 ├── java.com.dfocus.baolu
 │   └── facade
 │     ├── impl
-│     │   └── UserFacadeImpl.java    # 对外接口实现
+│     │   └── MintFacadeImpl.java    # 对外接口实现
 │     └── transfer
-│         └── UserFaTransfer.java    # 对外接口fa层转换
+│         └── MintFaTransfer.java    # 对外接口fa层转换
 └── resources
 ```
 
@@ -267,5 +276,9 @@ main
 # 模块依赖关系
 
 ![image.png](https://cdn.nlark.com/yuque/0/2019/png/343146/1562231621654-0a602d82-fe2c-4797-8c92-afd167dc1cdf.png#align=left&display=inline&height=592&name=image.png&originHeight=1184&originWidth=1906&size=414466&status=done&width=953)
+
+<a name="vyO28"></a>
+# 开发规范
+统一规范<br />MVC规范<br />数据库规范<br />测试规范
 
 
