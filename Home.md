@@ -86,7 +86,7 @@ sh hello/tools/build-restart
 ```java
 .
 ├── main
-│   ├── java.com.dfocus.baolu
+│   ├── java.com.baozi.baolu
 │   │    ├── MintbaoluApplication.java           # 应用启动类
 │   │    ├── config                              # SpringBoot应用配置
 │   │    │   └── AppConfiguration.java           
@@ -112,7 +112,7 @@ sh hello/tools/build-restart
 │       └── xml
 │           └── logback-spring.xml               # logback配置
 └── test
-    ├── java.com.dfocus.baolu
+    ├── java.com.baozi.baolu
     │       ├── MintbaoluApplicationTests.java   # springboot单元测试统一父类
     │       └── service
     │          └── MintServiceTest.java          # demo单元测试
@@ -137,7 +137,7 @@ sh hello/tools/build-restart
 ```java
 .
 main
-├── java.com.dfocus.baolu
+├── java.com.baozi.baolu
 │  └── service
 │      ├── atom                                   # 原子服务，不可以再组合服务
 │      │   ├── IMintService.java
@@ -179,7 +179,7 @@ main
 .
 ├── java
 │   └── com
-│       └── dfocus
+│       └── baozi
 │           └── baolu
 │               └── manager
 │                   └── MintManger.java  # 核心处理服务类
@@ -194,7 +194,7 @@ main
 - 项目使用的通用工具类等
 ```java
 .
-├── java.com.dfocus.baolu
+├── java.com.baozi.baolu
 │   └── common
 │       ├── dao
 │       │   └── MintMapper.java
@@ -218,7 +218,7 @@ main
 - 内部服务集成，服务化后集成项目内部其他服务，需要定义一个feign接口
 ```xml
 .
-├── java.com.dfocus.baolu
+├── java.com.baozi.baolu
 │   └── integration
 │      └── MintFeign.java     # 调用外部服务feign的定义
 └── resources
@@ -231,7 +231,7 @@ main
 - 对外服务接口定义，这里定义controller接口，以及接口需要的出入参
 ```java
 .
-├── java.com.dfocus.baolu
+├── java.com.baozi.baolu
 │   └── facade
 │     ├── api
 │     │   └── MintFacade.java   # 对外接口定义
@@ -246,7 +246,7 @@ main
 ## facade.impl - 对外接口实现模块
 ```java
 .
-├── java.com.dfocus.baolu
+├── java.com.baozi.baolu
 │   └── facade
 │     ├── impl
 │     │   └── MintFacadeImpl.java    # 对外接口实现
