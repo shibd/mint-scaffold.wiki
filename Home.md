@@ -9,28 +9,24 @@
 
 <a name="1Jndy"></a>
 # 快速入门
-
-1. 配置Maven仓库为公司私服，参见文章：[https://dfocus.yuque.com/research-development/dr0yl5/gqphaf](https://dfocus.yuque.com/research-development/dr0yl5/gqphaf)
-1. 使用下述命令快速生成一个开发脚手架，-DgroupId和-DartifactId自己根据项目自定义。（-DartifactId为工程名，建议格式小写 xxx-xxx，不建议大小写驼峰）
-```shell
-mvn -e archetype:generate \
- -DarchetypeGroupId=com.dfocus.archetypes \
- -DarchetypeArtifactId=mint-scaffold \
- -DarchetypeVersion=3.2-SNAPSHOT \
- -Dversion=1.0-SNAPSHOT \
- -DgroupId=com.dfocus.hello \
- -DartifactId=hello \
- -DinteractiveMode=false
+1. 配置好Maven, 确保可以使用`mvn`命令。
+2. 使用下述命令快速生成一个工程，-DgroupId和-DartifactId自己根据项目自定义。（-DartifactId为工程名，建议格式小写 xxx-xxx，不建议大小写驼峰）
 ```
-
-3. 启动工程：
-```shell
+mvn archetype:generate \
+ -DarchetypeGroupId=io.github.shibd \
+ -DarchetypeArtifactId=mint-scaffold \
+ -DarchetypeVersion=1.0-SNAPSHOT \
+ -Dversion=1.0-SNAPSHOT \
+ -DgroupId=com.baozi.hello \
+ -DartifactId=hello \
+ -DinteractiveMode=falsee
+```
+3. 启动工程:
+```
 sh hello/tools/build-restart
 ```
-
-4. 访问swagger测试: [http://127.0.0.1:8080/hello/swagger-ui.html](http://127.0.0.1:8080/hello/swagger-ui.html)
-4. 访问h2-console查看数据: [http://127.0.0.1:8080/hello/h2-console/](http://127.0.0.1:8080/hello/h2-console/)
-
+4. 访问swagger测试: http://127.0.0.1:8080/hello/swagger-ui.html
+5. 访问h2-console查看数据: http://127.0.0.1:8080/hello/h2-console/
 - logback默认日志在 ./log/default-app.log，请自定义修改，在application/resource/xml修改logback.xml的LOG_APP_NAME和LOG_PATH_ROOT值
 <a name="Inpzj"></a>
 # 设计思路
